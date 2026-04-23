@@ -17,7 +17,6 @@ import jorge.flores.peliculasapp.modelos.PeliculaRepositorio
 import jorge.flores.peliculasapp.ui.theme.PeliculasAppTheme
 import jorge.flores.peliculasapp.viewmodels.PeliculaViewModel
 import jorge.flores.peliculasapp.viewmodels.PeliculaViewModelFactory
-import androidx.lifecycle.viewmodel.compose.viewModel
 import jorge.flores.peliculasapp.vistas.PeliculaScreen
 
 class MainActivity : ComponentActivity() {
@@ -29,8 +28,10 @@ class MainActivity : ComponentActivity() {
         val factory = PeliculaViewModelFactory(repositorio)
 
         setContent {
-            val viewModel: PeliculaViewModel = viewModel(factory = factory)
-            val peliculaScreen = PeliculaScreen(viewModel)
+            PeliculasAppTheme {
+                val viewModel: PeliculaViewModel = viewModel(factory = factory)
+                PeliculaScreen(viewModel)
+            }
         }
     }
 }

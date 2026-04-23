@@ -6,5 +6,7 @@ data class Pelicula(
     val titulo: String,
     val categoria: String,
     val duracion: String,
-    val sinopsis: String
+    val sinopsis: String,
+    val imagen: Int,
+    var fotoUri: String?
 )
